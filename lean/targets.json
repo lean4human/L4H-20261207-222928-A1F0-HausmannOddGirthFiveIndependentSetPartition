@@ -24,6 +24,30 @@
           "value": "若此类划分总存在，就可以用定理 2.2 所需的分量二分结构推出奇围长为五时的加权最大割下界 4/5。原题问这种划分能否覆盖整个图类。"
         }
       },
+      "review": {
+        "boundary_cases": "A five-cycle must exist, so empty, bipartite and triangle-containing graphs are outside the hypothesis. Even cycles impose no additional girth bound. Graphs may be disconnected and may contain isolated vertices. An induced singleton counts as one vertex and a component of order exactly three satisfies the bound.",
+        "correspondence": {
+          "conclusion": "There exist two vertex sets covering the whole vertex type and disjoint from one another. The first is independent and every connected component of the graph induced on the second has at most three vertices.",
+          "correspondence": "The six paired clauses cover the domain, degree, odd girth, partition, independence and component order in that order. The two translations and frozen manuscript retain the same quantifiers and inequalities.",
+          "definitions": "Section 1 defines odd girth as the length of the shortest odd cycle and subcubic as degree at most three at every vertex. The Lean graph is simple, the length is that of a closed simple cycle, and component order is the vertex cardinality of the connected component in the induced graph.",
+          "hypotheses": "For every finite vertex type and every simple graph on it, the degree bound applies to each vertex. Odd girth five requires a five-cycle and a lower bound of five on all odd simple cycles.",
+          "reviewer": "site-review-T74QNAzBBCgceZRnE7aOscbjPcD1rg1GKcQGzOnlLgk",
+          "scope": "The target is the affirmative proposition posed in Question 5.4, with no bound on the number of vertices. Section 5 presents an affirmative answer as sufficient for the weighted 4/5 bound in this class. The question is a structural assertion and contains no edge weights, cut optimization, or graph connectivity condition.",
+          "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, §5, printed p. 13, Question 5.4. “Does every subcubic graph G of odd girth exactly five admit a partition V(G) = L ∪ R such that L is independent and every component of G[R] has order at most three?” Section 1 defines the scope as finite simple graphs. https://arxiv.org/html/2611.05178v1#S5.Thmtheorem4"
+        },
+        "dependencies": "Target.lean imports Mathlib. The proposition uses SimpleGraph.degree, Walk.IsCycle, Odd, IsIndepSet, induce, ConnectedComponent.supp and Nat.card. The target imports no counterexample module or intermediate cut bound.",
+        "domains": "All finite simple undirected graphs with maximum degree at most three and odd girth exactly five. Finite presentations by Type, Fintype and decidability instances cover every finite graph up to relabeling.",
+        "evidence": {
+          "audit_sha256": "614898e7925fce71a6272ea9d592acc12333b57a1aa350c468e17cd7453d04b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fcf3df7878e82bf6d807ec1220a7cc0a45f9bc24a203dce4c9b15dd605098fad"
+        },
+        "nonvacuity": "The cycle C₅ itself has degree two and odd girth five. Label its vertices cyclically 0 through 4. The partition L = {0, 2} and R = {1, 3, 4} has a singleton and a two-vertex component on the right.",
+        "preparer": "site-publication-42f7e57e407a6d75f893fbb70bcfbb88fe568511",
+        "reviewer": "site-review-T74QNAzBBCgceZRnE7aOscbjPcD1rg1GKcQGzOnlLgk",
+        "source_sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b",
+        "target_digest": "0f2e9592b1722b8ea7851aad82d9c692bd06585061596ff2f94a0dd96b3c9b3c"
+      },
       "source": {
         "authors": [
           "Will Hausmann"
@@ -34,7 +58,7 @@
         "revision": "42f7e57e407a6d75f893fbb70bcfbb88fe568511",
         "sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f2e9592b1722b8ea7851aad82d9c692bd06585061596ff2f94a0dd96b3c9b3c"
     }
   }

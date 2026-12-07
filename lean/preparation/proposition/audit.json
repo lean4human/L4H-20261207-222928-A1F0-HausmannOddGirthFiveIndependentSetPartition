@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness is unrestricted. Empty vertex types are permitted at the outer binder and fail the later five-cycle hypothesis.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The universal claim applies after relabeling the vertices of any finite simple graph, with no vertex-count cutoff.",
+      "definitions": "Section 1 opens with “Let G = (V, E, w) be a finite simple edge-weighted graph with weight function w : E → [0, ∞).” The graph underlying that convention is finite and simple. SimpleGraph.Adj is symmetric and irreflexive, and Fintype provides the finite vertex enumeration.",
+      "dependencies": "Mathlib SimpleGraph and Fintype plus the standard decidability classes.",
+      "hypotheses": "Finite graphs admit decidable equality on vertices and decidable adjacency, by classical decidability if needed. These instances allow degree to be computed and impose no graph property.",
+      "nonvacuity": "C₅ has a finite simple graph presentation on Fin 5.",
+      "quantifiers": "“Does every subcubic graph G” universally quantifies over the graph, including its finite vertex set. Lean universally quantifies over a presentation and its instances.",
+      "scope_and_credit": "The finite simple convention comes from Hausmann’s §1. Question 5.4 asks about the graph structure, which is independent of any attached weight function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero, one, two and three are permitted. A vertex of degree four excludes the graph.",
+      "clause": "subcubic",
+      "conclusion": "A partition is sought for the full subcubic class satisfying the separate odd-girth hypothesis.",
+      "definitions": "Section 1 states “A graph is cubic if every vertex has degree exactly three, and subcubic if every vertex has degree at most three.” Degree counts adjacent vertices.",
+      "dependencies": "Mathlib SimpleGraph.degree uses the finite decidable adjacency relation.",
+      "hypotheses": "Each degree is at most three. No condition requires all vertices to have degree three.",
+      "nonvacuity": "The vertices of C₅ all have degree two.",
+      "quantifiers": "The bound is required at every vertex of the quantified graph.",
+      "scope_and_credit": "This is Hausmann’s definition of subcubic from §1 as used in the first phrase of Question 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with no odd cycle and graphs whose odd girth is seven or more fail the witness condition. Any shorter odd cycle fails the universal bound. Even cycles are unrestricted by this clause.",
+      "clause": "odd-girth-five",
+      "conclusion": "The partition claim applies to precisely the odd-girth-five class within subcubic graphs.",
+      "definitions": "Section 1 states “The odd girth of G is the length of its shortest odd cycle.” IsCycle picks out nontrivial closed simple cycles and length counts their edges.",
+      "dependencies": "Mathlib SimpleGraph.Walk, Walk.IsCycle, Walk.length and Odd.",
+      "hypotheses": "Length five is attained and is itself odd. Every odd cycle has length at least five. Together these say the minimum odd cycle length is exactly five.",
+      "nonvacuity": "C₅ has its defining cycle and no shorter odd cycle.",
+      "quantifiers": "The first conjunct existentially supplies a vertex and a closed walk forming a five-cycle. The second ranges over every starting vertex and closed walk and applies to all odd simple cycles.",
+      "scope_and_credit": "“Of odd girth exactly five” is the text of Question 5.4. Question 5.5 uses a different odd-girth condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no extra nonemptiness predicate. Under all the conclusion clauses and the five-cycle hypothesis, neither side can be empty. An empty L would leave a component containing five distinct vertices, and an empty R would make every vertex part of an independent set.",
+      "clause": "vertex-partition",
+      "conclusion": "Disjoint L R and L ∪ R = Set.univ ensure each vertex belongs to exactly one side.",
+      "definitions": "The paper says “admit a partition V(G) = L ∪ R”. The word partition requires disjointness. The union equals the entire vertex type.",
+      "dependencies": "Mathlib Set, Disjoint, set union and Set.univ.",
+      "hypotheses": "The two graph hypotheses precede the existential. There is no requirement that the selected partition maximize a cut or be unique.",
+      "nonvacuity": "On C₅, the sets {0, 2} and {1, 3, 4} cover the cycle disjointly.",
+      "quantifiers": "For each graph satisfying both hypotheses, the conclusion existentially chooses L and R as sets of its vertices.",
+      "scope_and_credit": "The frozen manuscript’s disjoint-union symbol makes the meaning of Hausmann’s word partition explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition accepts a singleton L. For a given graph the other clauses still apply.",
+      "clause": "independent-left",
+      "conclusion": "The original graph has no edge internal to L. Edges across the partition and internal edges on the right are permitted.",
+      "definitions": "An independent set has no graph edge between any two of its vertices. SimpleGraph.IsIndepSet expresses pairwise nonadjacency.",
+      "dependencies": "Mathlib SimpleGraph.IsIndepSet on the original graph.",
+      "hypotheses": "Independence is a required property of the existentially selected L.",
+      "nonvacuity": "The vertices 0 and 2 of the cycle labeled 0, 1, 2, 3, 4 in cyclic order are nonadjacent.",
+      "quantifiers": "The property applies to all pairs of distinct vertices of the same chosen L.",
+      "scope_and_credit": "This matches “such that L is independent” in Question 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated right-side vertex forms an order-one component. Order three is allowed and order four is excluded. There is no upper bound on the number of right-side components.",
+      "clause": "right-component-order",
+      "conclusion": "The order of each right-side component is at most three. Paths through L do not contribute to right-side reachability.",
+      "definitions": "G.induce R has vertices in the subtype R and retains their original edges. A component support consists of the vertices in that reachability class. Nat.card gives its vertex cardinality.",
+      "dependencies": "Mathlib SimpleGraph.induce, ConnectedComponent, ConnectedComponent.supp and Nat.card.",
+      "hypotheses": "The graph is finite, so the subtype R and every support are finite. Cardinality therefore uses the actual number of vertices.",
+      "nonvacuity": "In the C₅ partition, the right-side induced graph has components {1} and {3, 4}.",
+      "quantifiers": "Every connected component of the single chosen induced right-side graph must satisfy the bound.",
+      "scope_and_credit": "This matches “every component of G[R] has order at most three” in Question 5.4. The component condition is on G[R] alone.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fcf3df7878e82bf6d807ec1220a7cc0a45f9bc24a203dce4c9b15dd605098fad",
+  "repository": "lean4human/L4H-20261207-222928-A1F0-HausmannOddGirthFiveIndependentSetPartition",
+  "reviewer_operation": "site-review-T74QNAzBBCgceZRnE7aOscbjPcD1rg1GKcQGzOnlLgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At https://arxiv.org/html/2611.05178v1#S5.Thmtheorem4 the entire question is “Does every subcubic graph G of odd girth exactly five admit a partition V(G) = L ∪ R such that L is independent and every component of G[R] has order at most three?” The fixed PDF places it in §5, printed p. 13. Section 1 on printed p. 1 supplies the finite simple convention, the minimum-odd-cycle definition and the subcubic degree bound. Each of the six anchors is copied from the frozen README, with the original wording and meaning addressed by its audit entry. The bilingual wording and the Lean term preserve every substantive condition. The adjacent Questions 5.3 and 5.5 use distinct conditions, and the paper presents the weighted bound as a consequence of an affirmative answer. The review finds no omitted clause of Question 5.4.",
+  "source_digest": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b",
+  "target_id": "proposition"
+}
