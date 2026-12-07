@@ -1,3 +1,19 @@
+# Hausmann’s Question 5.4 on independent-set partitions at odd girth five
+
+## Original statement
+
+Does every finite simple graph $G$ of maximum degree at most three and odd girth exactly five admit a partition $V(G)=L\sqcup R$ such that $L$ is independent and every connected component of the induced graph $G[R]$ has at most three vertices?
+
+## Source or original work
+
+Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1 (3 November 2026), §5, Question 5.4.
+
+## Definitions and assumptions
+
+Odd girth exactly five means that $G$ has a simple cycle of length five and every odd simple cycle has length at least five. The partition consists of disjoint vertex sets whose union is $V(G)$. Component order counts vertices, including singleton components.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
