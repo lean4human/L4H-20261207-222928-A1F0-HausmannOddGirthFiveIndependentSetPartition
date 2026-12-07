@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-222928-A1F0-HausmannOddGirthFiveIndependentSetPartition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple graph $G$ of maximum degree at most three and odd girth exactly five admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent and every connected component of the induced graph $G[R]$ has at most three vertices?",
+          "title": "Hausmann’s Question 5.4 on independent-set partitions at odd girth five",
+          "value": "A partition of this kind would provide the bipartite component structure used in Theorem 2.2 to derive the weighted Max Cut bound of 4/5 at odd girth five. The question tests whether that partition exists throughout the class."
+        },
+        "zh": {
+          "statement": "对任意最大度至多为三、奇围长恰为五的有限简单图 $G$，是否总存在划分 $V(G)=L\\sqcup R$，使得 $L$ 是独立集，且诱导子图 $G[R]$ 的每个连通分量至多有三个顶点？",
+          "title": "Hausmann 问题 5.4：奇围长为五的图的独立集划分",
+          "value": "若此类划分总存在，就可以用定理 2.2 所需的分量二分结构推出奇围长为五时的加权最大割下界 4/5。原题问这种划分能否覆盖整个图类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Hausmann"
+        ],
+        "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.4.",
+        "path": "README.md",
+        "prior_credit": "Will Hausmann posed Question 5.4 in the original paper. TrureTuring’s formal refutation uses the generalized Petersen graph GP(7,2), in which deleting any independent set leaves a connected component with at least four vertices.",
+        "revision": "42f7e57e407a6d75f893fbb70bcfbb88fe568511",
+        "sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b"
+      },
+      "state": "preparing",
+      "target_digest": "0f2e9592b1722b8ea7851aad82d9c692bd06585061596ff2f94a0dd96b3c9b3c"
+    }
+  }
 }
