@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every finite simple graph $G$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum degree at most three",
+      "id": "subcubic",
+      "lean_fragment": "(∀ v : V, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "odd girth exactly five",
+      "id": "odd-girth-five",
+      "lean_fragment": "((∃ (v : V) (w : G.Walk v v), w.IsCycle ∧ w.length = 5) ∧\n    (∀ (v : V) (w : G.Walk v v), w.IsCycle → Odd w.length → 5 ≤ w.length)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a partition",
+      "id": "vertex-partition",
+      "lean_fragment": "∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L$ is independent",
+      "id": "independent-left",
+      "lean_fragment": "G.IsIndepSet L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every connected component of the induced graph $G[R]$ has at most three vertices",
+      "id": "right-component-order",
+      "lean_fragment": "∀ C : (G.induce R).ConnectedComponent, Nat.card C.supp ≤ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42f7e57e407a6d75f893fbb70bcfbb88fe568511",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the positive proposition asked in Question 5.4, including exact odd girth and the component-order bound. The fixed proposition admits proof of either its assertion or its negation.",
+      "credit": "Will Hausmann posed Question 5.4 in Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1 (3 November 2026), §5, p. 13. The formal counterexample is separately credited to TrureTuring.",
+      "motivation": "Section 5 asks for partitions that would supply the component structure in Theorem 2.2. In odd girth five, adding one vertex of the independent side to a component on at most three vertices gives an induced graph on at most four vertices and hence a bipartite graph. The paper identifies an affirmative answer as a route to the weighted 4/5 bound for this odd-girth class.",
+      "statement": "Does every finite simple graph $G$ of maximum degree at most three and odd girth exactly five admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent and every connected component of the induced graph $G[R]$ has at most three vertices?",
+      "title": "Hausmann’s Question 5.4 on independent-set partitions at odd girth five"
+    },
+    "zh": {
+      "contribution": "Lean 固定了问题 5.4 的肯定命题，包括精确的奇围长和连通分量的顶点数界。可对同一目标提交证明或否证。",
+      "credit": "Will Hausmann 于 2026 年 11 月 3 日在《Weighted Max Cut in Subcubic Graphs》arXiv:2611.05178v1 第 5 节第 13 页提出问题 5.4。形式化反例归功于 TrureTuring。",
+      "motivation": "第 5 节考察可用于定理 2.2 的划分。在奇围长恰为五的图中，右侧至多三阶的分量并入任意一个左侧顶点后，至多四个顶点诱导的子图必为二分图。原文指出，肯定回答可以推出这个奇围长类上的加权最大割 4/5 下界。",
+      "statement": "对任意最大度至多为三、奇围长恰为五的有限简单图 $G$，是否总存在划分 $V(G)=L\\sqcup R$，使得 $L$ 是独立集，且诱导子图 $G[R]$ 的每个连通分量至多有三个顶点？",
+      "title": "Hausmann 问题 5.4：奇围长为五的图的独立集划分"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-222928-A1F0-HausmannOddGirthFiveIndependentSetPartition",
+  "review_scope": {
+    "boundary_cases": "A five-cycle must exist, so empty, bipartite and triangle-containing graphs are outside the hypothesis. Even cycles impose no additional girth bound. Graphs may be disconnected and may contain isolated vertices. An induced singleton counts as one vertex and a component of order exactly three satisfies the bound.",
+    "correspondence": {
+      "conclusion": "There exist two vertex sets covering the whole vertex type and disjoint from one another. The first is independent and every connected component of the graph induced on the second has at most three vertices.",
+      "correspondence": "The six paired clauses cover the domain, degree, odd girth, partition, independence and component order in that order. The two translations and frozen manuscript retain the same quantifiers and inequalities.",
+      "definitions": "Section 1 defines odd girth as the length of the shortest odd cycle and subcubic as degree at most three at every vertex. The Lean graph is simple, the length is that of a closed simple cycle, and component order is the vertex cardinality of the connected component in the induced graph.",
+      "hypotheses": "For every finite vertex type and every simple graph on it, the degree bound applies to each vertex. Odd girth five requires a five-cycle and a lower bound of five on all odd simple cycles.",
+      "reviewer": "site-review-T74QNAzBBCgceZRnE7aOscbjPcD1rg1GKcQGzOnlLgk",
+      "scope": "The target is the affirmative proposition posed in Question 5.4, with no bound on the number of vertices. Section 5 presents an affirmative answer as sufficient for the weighted 4/5 bound in this class. The question is a structural assertion and contains no edge weights, cut optimization, or graph connectivity condition.",
+      "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, §5, printed p. 13, Question 5.4. “Does every subcubic graph G of odd girth exactly five admit a partition V(G) = L ∪ R such that L is independent and every component of G[R] has order at most three?” Section 1 defines the scope as finite simple graphs. https://arxiv.org/html/2611.05178v1#S5.Thmtheorem4"
+    },
+    "dependencies": "Target.lean imports Mathlib. The proposition uses SimpleGraph.degree, Walk.IsCycle, Odd, IsIndepSet, induce, ConnectedComponent.supp and Nat.card. The target imports no counterexample module or intermediate cut bound.",
+    "domains": "All finite simple undirected graphs with maximum degree at most three and odd girth exactly five. Finite presentations by Type, Fintype and decidability instances cover every finite graph up to relabeling.",
+    "nonvacuity": "The cycle C₅ itself has degree two and odd girth five. Label its vertices cyclically 0 through 4. The partition L = {0, 2} and R = {1, 3, 4} has a singleton and a two-vertex component on the right.",
+    "preparer": "site-publication-42f7e57e407a6d75f893fbb70bcfbb88fe568511",
+    "reviewer": "site-review-T74QNAzBBCgceZRnE7aOscbjPcD1rg1GKcQGzOnlLgk",
+    "source_sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b",
+    "target_digest": "0f2e9592b1722b8ea7851aad82d9c692bd06585061596ff2f94a0dd96b3c9b3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Hausmann"
+    ],
+    "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.4.",
+    "path": "README.md",
+    "prior_credit": "Will Hausmann posed Question 5.4 in the original paper. TrureTuring’s formal refutation uses the generalized Petersen graph GP(7,2), in which deleting any independent set leaves a connected component with at least four vertices.",
+    "revision": "42f7e57e407a6d75f893fbb70bcfbb88fe568511",
+    "sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b"
+  },
+  "source_digest": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b",
+  "sources": {
+    "README.md": {
+      "sha256": "e091521d1bc67f9c04aedf789502f343b3648661985bbc7a78aec8f0bb2a9e4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n  (∀ v : V, G.degree v ≤ 3) →\n  ((∃ (v : V) (w : G.Walk v v), w.IsCycle ∧ w.length = 5) ∧\n    (∀ (v : V) (w : G.Walk v v), w.IsCycle → Odd w.length → 5 ≤ w.length)) →\n  ∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ ∧ G.IsIndepSet L ∧\n    (∀ C : (G.induce R).ConnectedComponent, Nat.card C.supp ≤ 3)\n)\n",
+    "state": "preparing",
+    "target_digest": "0f2e9592b1722b8ea7851aad82d9c692bd06585061596ff2f94a0dd96b3c9b3c"
+  },
+  "target_id": "proposition"
+}
